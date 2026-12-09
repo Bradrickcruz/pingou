@@ -711,6 +711,7 @@ Investigar o que aconteceu em volta de um incidente sem rolar a lista inteira.
 - "Ver mais" continua funcionando dentro do período filtrado. O total mostrado é o do período.
 - Botão para limpar o filtro e voltar aos mais recentes.
 - O filtro fica no endereço da página (`?from=...&to=...`).
+- Na lista de incidentes do monitor, link "ver checks em volta" que abre o filtro já preenchido.
 - API: `GET /api/monitors/{id}/checks` ganha `from` e `to` opcionais (RFC 3339). Validar: formato, `from` antes de `to` (`400` com `VALIDATION_ERROR`).
 - Período fora da retenção (`retention_days`) não tem checks: mostrar uma mensagem que diga isso, e não só "nenhum check".
 - **Limite do período:** no máximo 7 dias **e** no máximo 500 checks, o que vier primeiro (ver Notes).
@@ -733,12 +734,12 @@ O `<input type="datetime-local">` e a conversão do fuso já existem (`web/src/c
 
 ## ⚠️ Notes
 
-- **Atalho a partir do incidente (sugestão).** Na lista de incidentes, um link "ver checks em volta" que abre o filtro de 1 h antes do início até o fim do incidente (ou até agora, se aberto). É o caso de uso pedido em um clique.
 - **Decisões tomadas (2026-12-09):**
   1. **Sem atualização a cada 15 s com filtro ativo.** Período no passado não muda. Limpar o filtro volta a atualizar.
   2. **Limite pela quantidade de checks, não só pelo tempo.** O período vale até 7 dias **e** até 500 checks, o que vier primeiro. Um monitor com poucos checks (heartbeat diário, intervalo longo) pode olhar 7 dias. Um que faz 500 checks em 2 horas fica limitado a 2 horas.
   3. **500 checks** (subiu de 200). A cada 10 s, dá ~1h20: cabe uma hora inteira em volta de um incidente.
   4. **Filtro no endereço da página** (`?from=...&to=...`). O link fica compartilhável, recarregar a página mantém o filtro e o atalho do incidente vira só um link. Datas inválidas no endereço são ignoradas (lista sem filtro), sem quebrar a página.
+  5. **Link "ver checks em volta"** em cada incidente. Abre o filtro de 1 h antes do início até o fim do incidente (ou até agora, se ainda aberto). Num incidente longo, o limite de 500 checks corta pelo fim e mantém o começo, que é a parte que mostra se já vinha falhando antes.
 - **Como medir os 500 (sugestão).** Contar de verdade, com teto: `SELECT COUNT(*) FROM (SELECT 1 FROM checks WHERE monitor_id = ? AND checked_at BETWEEN ? AND ? LIMIT 501)`. Lê no máximo 501 linhas pelo índice, então é barato mesmo no perfil limite, e resolve junto o custo do `COUNT(*)` num período longo. Calcular pelo intervalo do monitor (`500 × intervalo`) seria mais simples, mas erra quando o intervalo mudou no meio do período e no heartbeat (o ping chega quando o cliente manda).
 - **O que acontece quando passa de 500 (sugestão).** Devolver os 500 primeiros a partir do **início** do período, com `truncated: true` na resposta. O painel avisa: "O período tem mais de 500 checks. Mostrando até 19:23. Reduza o período para ver o resto." Recusar com `400` obrigaria a pessoa a adivinhar o tamanho certo.
 - **Horário de verão:** a conversão do fuso já tratada em `timezone.js` vale aqui também.
