@@ -19,6 +19,7 @@
 | 13  | URL sem protocolo vira HTTPS        | Para detalhar          | low        |
 | 14  | Nome de monitor único               | Para detalhar          | medium     |
 | 15  | Filtrar checks por data e período   | Para detalhar          | medium     |
+| 16  | Gráfico com 6h e 12h (mais preciso) | Para detalhar          | medium     |
 
 Mais abaixo: ideias [candidatas](#-candidatas-ainda-não-decididas), [adiadas](#-adiadas) e [descartadas](#-descartadas).
 
@@ -743,6 +744,68 @@ O `<input type="datetime-local">` e a conversão do fuso já existem (`web/src/c
 - **Como medir os 500 (sugestão).** Contar de verdade, com teto: `SELECT COUNT(*) FROM (SELECT 1 FROM checks WHERE monitor_id = ? AND checked_at BETWEEN ? AND ? LIMIT 501)`. Lê no máximo 501 linhas pelo índice, então é barato mesmo no perfil limite, e resolve junto o custo do `COUNT(*)` num período longo. Calcular pelo intervalo do monitor (`500 × intervalo`) seria mais simples, mas erra quando o intervalo mudou no meio do período e no heartbeat (o ping chega quando o cliente manda).
 - **O que acontece quando passa de 500 (sugestão).** Devolver os 500 primeiros a partir do **início** do período, com `truncated: true` na resposta. O painel avisa: "O período tem mais de 500 checks. Mostrando até 19:23. Reduza o período para ver o resto." Recusar com `400` obrigaria a pessoa a adivinhar o tamanho certo.
 - **Horário de verão:** a conversão do fuso já tratada em `timezone.js` vale aqui também.
+- **Textos** nascem nos arquivos de tradução (ideia 4), se ela já tiver entrado.
+
+## 🏷️ Type
+
+melhoria (investigação de incidentes)
+
+## ⏱️ Priority
+
+medium
+
+---
+
+# 🧩 Task: Gráfico com 6h e 12h (mais preciso)
+
+## 💡 Idea
+
+Mais de uma vez quis olhar o gráfico de tempo de resposta do monitor com mais precisão, como um zoom. O menor período hoje é 24h, e nele cada ponto é a **média de 10 min**. Num monitor que checa a cada 10 s, isso junta ~60 checks por ponto, e um pico de 3 s some na média.
+
+A ideia é ter períodos **6h** e **12h**, com pontos menores, e mostrar o **pior tempo** de cada ponto, além da média.
+
+## 🎯 Goal
+
+Ver com detalhe o que aconteceu nas últimas horas: se houve pico de lentidão e quando.
+
+## 📦 Initial Scope
+
+**Fase 1**
+
+- Períodos novos no seletor, antes do 24h: **6h** (balde de **2 min**, 180 pontos) e **12h** (balde de **5 min**, 144 pontos, a mesma densidade do 24h).
+- Só trocar o período não basta: o ganho de precisão vem do balde menor. Um 12h com balde de 10 min teria só pontos mais largos.
+- Tooltip mostra também o **máximo** do ponto: "média 120 ms, máx 3.100 ms". Só HTTP/TCP; heartbeat continua com pings.
+- Eixo X acompanha o período: marcas a cada **1 h** no 6h e a cada **2 h** no 12h.
+- Funciona com o `?range=6h` / `?range=12h` no endereço, como os outros.
+- No celular cabem 6 abas com rótulos curtos: "6 h · 12 h · 24 h · 7 d · 14 d · 30 d". Conferir em 375 px.
+
+**Fase 2 (depois desta e da ideia 15)**
+
+- **Arrastar no gráfico para dar zoom.** Selecionar um trecho refaz o gráfico só daquele trecho, com o balde escolhido sozinho (~150 pontos, sem ficar menor que o intervalo do monitor).
+- `/stats` ganha `from` e `to`, os mesmos da ideia 15. O trecho selecionado pode abrir a lista de checks já filtrada nele.
+
+## 🚧 Out of Scope
+
+- Período de 1h. 6h já resolve; o zoom fino fica com a fase 2.
+- Faixa mínimo–máximo desenhada no gráfico. O máximo aparece só no tooltip.
+- Percentis (p95, p99).
+
+## 🔍 Context
+
+- Períodos e baldes: `statsRanges` em `internal/service/stats.go` (duas linhas novas). A duração tem que ser múltipla do balde (6h/2 min e 12h/5 min são).
+- Consulta: `sqlChecksBuckets` em `internal/repository/queries.go`. O máximo é um `MAX(CASE WHEN success = 1 THEN latency_ms END)` na mesma consulta, e `StatsBucket` (`internal/domain/check.go`) ganha `MaxLatencyMs`. A resposta do `/stats` ganha `max_latency_ms` por balde.
+- Frontend: `RANGES` em `web/src/lib/ranges.js` (com `days` fracionário: 0.25 e 0.5, e o texto `since`), `axisTicks` e tooltip em `web/src/components/monitor-detail/ResponseChart.jsx`.
+- Validação do `range` no service: a mensagem "range must be 24h, 7d, 14d or 30d" passa a listar 6h e 12h.
+
+## ⚠️ Notes
+
+- **Decisões tomadas (2026-12-09):**
+  1. **6h e 12h**, não 1h. Resolve o caso de uso sem lotar o seletor.
+  2. **Máximo por ponto no tooltip** entra na fase 1.
+  3. **Arrastar para dar zoom** fica para a fase 2.
+- **A linha some com balde menor que o intervalo.** No 6h (balde de 2 min), um monitor que checa a cada 5 min deixa baldes vazios entre os pontos. Hoje o `linePath` quebra a linha em **todo** balde vazio, e sobrariam pontos soltos sem traço. Correção: ligar a linha por cima dos baldes vazios que **não** são trecho "sem dados" (o `gapBuckets` já sabe quais são). É só no frontend, e também melhora o 24h de monitores com intervalo acima de 10 min.
+- **Retenção:** 6h e 12h cabem sempre (a mínima é 7 dias). Não aparecem bloqueados.
+- **Custo:** os períodos são menores que o 24h, então a consulta lê menos linhas. O `MAX` não muda o plano (mesmo índice). Atualizar o `queryplan_test.go` se ele cobrir os períodos novos.
 - **Textos** nascem nos arquivos de tradução (ideia 4), se ela já tiver entrado.
 
 ## 🏷️ Type
