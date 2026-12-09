@@ -16,8 +16,8 @@ internal/handler/dist/
 
 inspiration/
 
-graphify-out/cost.json        # local only
-graphify-out/cache
+# grafo do graphify: gerado localmente pelo hook de post-commit
+graphify-out/
 
 # dados e resultados de benchmark do banco (scripts/dbbench.sh)
 .bench/
