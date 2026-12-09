@@ -1,7 +1,7 @@
 # 💡 Ideias de evolução
 
 > Só o que ainda **não foi implementado**. O que já entrou está em `docs/` no histórico de implementações.
-> Atualizado em 2026-11-21.
+> Atualizado em 2026-12-09.
 
 **Resumo**
 
@@ -18,6 +18,7 @@
 | 12  | Janela de manutenção recorrente     | Aguardando decisão     | low        |
 | 13  | URL sem protocolo vira HTTPS        | Para detalhar          | low        |
 | 14  | Nome de monitor único               | Para detalhar          | medium     |
+| 15  | Filtrar checks por data e período   | Para detalhar          | medium     |
 
 Mais abaixo: ideias [candidatas](#-candidatas-ainda-não-decididas), [adiadas](#-adiadas) e [descartadas](#-descartadas).
 
@@ -687,6 +688,68 @@ melhoria (consistência)
 ## ⏱️ Priority
 
 medium (quanto antes, menos nomes repetidos a resolver na migration)
+
+---
+
+# 🧩 Task: Filtrar checks por data e período
+
+## 💡 Idea
+
+A página de cada monitor já lista os últimos checks, do mais recente ao mais antigo, com "ver mais". Para olhar um momento do passado, é preciso clicar "ver mais" até chegar lá.
+
+A ideia é poder **filtrar os checks por uma data ou por um período** (início e fim, com hora). Exemplo real: um incidente começou ontem às 18h56. Quero ver todos os checks das 18h às 19h para saber se a falha foi pontual ou se já vinha falhando aos poucos (lentidão crescente, falhas intercaladas).
+
+## 🎯 Goal
+
+Investigar o que aconteceu em volta de um incidente sem rolar a lista inteira.
+
+## 📦 Initial Scope
+
+- Na lista de checks do monitor, um filtro com **início** e **fim** (data e hora). Sem filtro, a lista continua como hoje (os mais recentes).
+- Atalho "um dia": escolher só a data preenche das 00:00 às 23:59.
+- Datas e horas no **fuso das Configurações**, como já acontece no modal de manutenção.
+- "Ver mais" continua funcionando dentro do período filtrado. O total mostrado é o do período.
+- Botão para limpar o filtro e voltar aos mais recentes.
+- API: `GET /api/monitors/{id}/checks` ganha `from` e `to` opcionais (RFC 3339). Validar: formato, `from` antes de `to` (`400` com `VALIDATION_ERROR`).
+- Período fora da retenção (`retention_days`) não tem checks: mostrar uma mensagem que diga isso, e não só "nenhum check".
+- **Limite do período:** no máximo 7 dias **e** no máximo 500 checks, o que vier primeiro (ver Notes).
+- Com filtro ativo, a lista **não** recarrega a cada 15 s.
+
+## 🚧 Out of Scope
+
+- Filtrar por resultado (só falhas) ou por tempo de resposta.
+- Gráfico do período filtrado.
+- Exportar os checks filtrados (CSV).
+- Filtro na lista de incidentes.
+
+## 🔍 Context
+
+Endpoint em `internal/handler/checks.go` (`handleListMonitorChecks`, hoje só `limit` e `offset`) e `ListChecks` no serviço e no repositório. A tabela é `web/src/components/monitor-detail/ChecksTable.jsx`, carregada por `web/src/pages/MonitorDetail.jsx`.
+
+O índice `idx_checks_monitor_time (monitor_id, checked_at, ...)` (migration `0006`) já cobre a busca por período: **sem migration nova**.
+
+O `<input type="datetime-local">` e a conversão do fuso já existem (`web/src/components/monitors/MaintenanceModal.jsx`, `web/src/lib/timezone.js`): reaproveitar.
+
+## ⚠️ Notes
+
+- **Atalho a partir do incidente (sugestão).** Na lista de incidentes, um link "ver checks em volta" que abre o filtro de 1 h antes do início até o fim do incidente (ou até agora, se aberto). É o caso de uso pedido em um clique.
+- **Decisões tomadas (2026-12-09):**
+  1. **Sem atualização a cada 15 s com filtro ativo.** Período no passado não muda. Limpar o filtro volta a atualizar.
+  2. **Limite pela quantidade de checks, não só pelo tempo.** O período vale até 7 dias **e** até 500 checks, o que vier primeiro. Um monitor com poucos checks (heartbeat diário, intervalo longo) pode olhar 7 dias. Um que faz 500 checks em 2 horas fica limitado a 2 horas.
+  3. **500 checks** (subiu de 200). A cada 10 s, dá ~1h20: cabe uma hora inteira em volta de um incidente.
+- **Como medir os 500 (sugestão).** Contar de verdade, com teto: `SELECT COUNT(*) FROM (SELECT 1 FROM checks WHERE monitor_id = ? AND checked_at BETWEEN ? AND ? LIMIT 501)`. Lê no máximo 501 linhas pelo índice, então é barato mesmo no perfil limite, e resolve junto o custo do `COUNT(*)` num período longo. Calcular pelo intervalo do monitor (`500 × intervalo`) seria mais simples, mas erra quando o intervalo mudou no meio do período e no heartbeat (o ping chega quando o cliente manda).
+- **O que acontece quando passa de 500 (sugestão).** Devolver os 500 primeiros a partir do **início** do período, com `truncated: true` na resposta. O painel avisa: "O período tem mais de 500 checks. Mostrando até 19:23. Reduza o período para ver o resto." Recusar com `400` obrigaria a pessoa a adivinhar o tamanho certo.
+- **Filtro na URL** (`?from=...&to=...`) deixa o link compartilhável e faz o atalho do incidente funcionar. Sugestão: sim.
+- **Horário de verão:** a conversão do fuso já tratada em `timezone.js` vale aqui também.
+- **Textos** nascem nos arquivos de tradução (ideia 4), se ela já tiver entrado.
+
+## 🏷️ Type
+
+melhoria (investigação de incidentes)
+
+## ⏱️ Priority
+
+medium
 
 ---
 
