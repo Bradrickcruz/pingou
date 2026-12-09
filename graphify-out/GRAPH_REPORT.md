@@ -1,17 +1,17 @@
-# Graph Report - pingou-health-checker  (2026-11-21)
+# Graph Report - pingou-health-checker  (2026-12-09)
 
 ## Corpus Check
-- 244 files · ~272,577 words
+- 244 files · ~273,354 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: (none) 11, .woff2 4, .example 1)
 
 ## Summary
-- 2316 nodes · 7719 edges · 148 communities (127 shown, 21 thin omitted)
+- 2325 nodes · 7728 edges · 152 communities (127 shown, 25 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 398 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f8fb58fd`
+- Built from commit: `ae8ce5d6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,17 +21,17 @@
 - MonitorForm.jsx
 - package.json
 - Plano de Desenvolvimento: Aviso de manutenção começou/terminou
-- context.Context
+- time.Time
 - net/http.ResponseWriter
 - Testing Strategy & Framework
-- time.Time
-- Scheduler
+- MaintenanceService
+- context.Context
 - 🧩 Task: Backup sem configurações + importar
-- testing.T
+- newTestServer
 - What You Must Do When Invoked
 - SettingsService
 - Pingou Health Checker - Project Vision & Goals
-- time.Duration
+- Server
 - MonitorService
 - Plano de Desenvolvimento: {{Titulo}}
 - Vite Logo
@@ -48,11 +48,11 @@
 - MaintenanceConflictError
 - Hero Image
 - React Logo
-- NewNtfyNotifier
+- NewIncidentRepo
 - timezone.js
 - 8. Notificação via ntfy
 - Monitor
-- newCertServer
+- .Check
 - SMTPConfig
 - Incident
 - newMaintenanceEnv
@@ -70,11 +70,11 @@
 - graphify reference: commit hook and native CLAUDE.md integration
 - graphify reference: incremental update and cluster-only
 - Pingou Project State & Memory
-- 10. Pausar monitor fecha o incidente
+- Histórico de implementações (planos aplicados)
 - owEnqueue
 - NtfyConfig
 - Status: **In Progress**
-- MaintenanceModal.jsx
+- MaintenanceModal
 - Key Decisions Made
 - Lessons Learned
 - Preferences & Guidelines
@@ -94,21 +94,21 @@
 - Team & Resources
 - CLAUDE.md
 - .claude/CLAUDE.md
-- MonitorDetail.jsx
+- Scheduler
 - graphify reference: transcribe video and audio
-- ResponseChart.jsx
+- newHeartbeat
 - memtest.sh
 - NewMonitorRepo
 - Dependencies & Blockers
-- react
-- Scheduler
+- Settings.jsx
+- env
 - extraction-spec.md
 - 🧩 Task: Páginas públicas de status
-- runServe
-- 🧩 Task: Suporte a inglês (e outros idiomas)
-- 2. Página de Incidentes
-- WebhookNotifier
 - database/sql.DB
+- 🧩 Task: Suporte a inglês (e outros idiomas)
+- incidents_test.go
+- WebhookNotifier
+- migrations_test.go
 - commands/info.go
 - validateMonitor
 - 🧩 Task: Menos RAM no cenário grande
@@ -119,8 +119,8 @@
 - dbbench: desempenho do banco com volume real
 - 🧩 Task: URL sem protocolo vira HTTPS
 - 18. Aviso de manutenção começou/terminou
-- MonitorRepo
-- newTestRegistry
+- database/sql.Tx
+- testing.T
 - 9. Eixo Y dinâmico + gráfico de pings
 - 3.6 Tema escuro (dark mode)
 - 🧩 Task: Ver o que aconteceu com os avisos
@@ -134,23 +134,27 @@
 - memtest: prova da promessa de memória
 - Status de Execução
 - 🧩 Task: Janela de manutenção recorrente
-- 3. Página de Configurações
+- seed/main.go
 - 16. Nomes claros nos eventos do webhook
-- Server
+- 🧩 Task: Filtrar checks por data e período
 - 14. Manutenção: pausa com motivo e janela agendada
-- Histórico de implementações (planos aplicados)
+- 7. Largura no desktop + busca parcial
 - 5. Remodelagem mobile
 - OutboxEvent
 - vite
 - formatDuration
 - 6. E-mail (SMTP) e envio fora do lock
+- OutboxRepo
+- 15. Modo escuro (Claro, Escuro, Sistema)
+- .checkHeartbeats
+- LocationLoader
 - Status: **Planned**
 - devDependencies
-- main.jsx
+- Dashboard.jsx
 - Status: **Planned**
 - Status: **Future**
 - Status: **Continuous**
-- Dashboard.jsx
+- MonitorDetail.jsx
 - 1. Tipos de check (HTTP, TCP, Heartbeat) + redesign do painel
 - scripts
 - dependencies
@@ -190,31 +194,31 @@
 ## Import Cycles
 - None detected.
 
-## Communities (148 total, 21 thin omitted)
+## Communities (152 total, 25 thin omitted)
 
 ### Community 0 - "serve.go"
 Cohesion: 0.18
 Nodes (57): MonitorEnabled, go_pkg_bytes, go_pkg_context, go_pkg_crypto_ecdsa, go_pkg_crypto_elliptic, go_pkg_crypto_rand, go_pkg_crypto_tls, go_pkg_crypto_x509 (+49 more)
 
 ### Community 1 - "theme.js"
-Cohesion: 0.15
-Nodes (20): 15. Modo escuro (Claro, Escuro, Sistema), Decisões, Descartado, Entregue, Limitações conhecidas, Validação, ref_node_fs, ThemeContext (+12 more)
+Cohesion: 0.23
+Nodes (14): ref_node_fs, ThemeContext, ThemeProvider(), apply(), DEFAULT_PREFERENCE, getPreference(), normalize(), PREFERENCES (+6 more)
 
 ### Community 2 - "MonitorForm.jsx"
 Cohesion: 0.09
-Nodes (25): Task T5: Campo no formulário, ref_node_assert, ref_node_test, CertCard(), levels, blank, CHECK_EVERY, friendlyError() (+17 more)
+Nodes (25): Task T5: Campo no formulário, ref_node_assert, CertCard(), levels, blank, CHECK_EVERY, friendlyError(), fromMonitor() (+17 more)
 
 ### Community 3 - "package.json"
 Cohesion: 0.12
 Nodes (19): autoprefixer, axios, eslint, eslint-config-prettier, @eslint/js, eslint-plugin-prettier, eslint-plugin-react-hooks, eslint-plugin-react-refresh (+11 more)
 
 ### Community 4 - "Plano de Desenvolvimento: Aviso de manutenção começou/terminou"
-Cohesion: 0.07
-Nodes (26): Alternativas consideradas e descartadas, Concluído, Cronograma Sugerido, Definition of Done (DoD), Em andamento, File Structure, Notes, Overview (+18 more)
+Cohesion: 0.08
+Nodes (25): Alternativas consideradas e descartadas, Concluído, Cronograma Sugerido, Definition of Done (DoD), Em andamento, File Structure, Notes, Overview (+17 more)
 
-### Community 5 - "context.Context"
-Cohesion: 0.11
-Nodes (13): context.Context, database/sql.Result, MaintenanceWindow, MaintenanceWindowView, MaintenanceNoticeBuilder, MaintenanceRepository, affected(), finalizeWindowTx() (+5 more)
+### Community 5 - "time.Time"
+Cohesion: 0.08
+Nodes (28): DownWindow, database/sql.Result, time.Time, maintenanceListItem, MonitorStats, StatsBucket, fmtKeyTime(), MaintenanceWindow (+20 more)
 
 ### Community 6 - "net/http.ResponseWriter"
 Cohesion: 0.06
@@ -224,21 +228,21 @@ Nodes (48): go_pkg_crypto_subtle, go_pkg_encoding_hex, go_pkg_runtime_debug, net
 Cohesion: 0.05
 Nodes (42): 1. Unit Testing, 2. Integration Testing, 3. End-to-End Testing, Backend Integration Tests, Backend Mocking, Backend Test Environment, Backend Test Structure, Backend Testing Guidelines (+34 more)
 
-### Community 8 - "time.Time"
-Cohesion: 0.07
-Nodes (25): DownWindow, time.Time, maintenanceListItem, MonitorStats, StatsBucket, toMaintenanceListItem(), truncateError(), Scheduler (+17 more)
+### Community 8 - "MaintenanceService"
+Cohesion: 0.17
+Nodes (7): dedupe(), MaintenanceService, validateWindowTimes(), normalizeReason(), CreateMaintenanceInput, MaintenanceEnder, UpdateMaintenanceInput
 
-### Community 9 - "Scheduler"
+### Community 9 - "context.Context"
 Cohesion: 0.06
-Nodes (19): context.CancelFunc, database/sql.Tx, sync.WaitGroup, Check, Checker, CheckRepoTx, IncidentRepoTx, nullableTime() (+11 more)
+Nodes (12): context.Context, Check, MaintenanceWindowView, MonitorSummary, CheckRepository, MaintenanceRepository, CheckRepo, checkRepoWithTx (+4 more)
 
 ### Community 10 - "🧩 Task: Backup sem configurações + importar"
 Cohesion: 0.22
 Nodes (9): 🔍 Context, 🎯 Goal, 💡 Idea, 📦 Initial Scope, ⚠️ Notes, 🚧 Out of Scope, ⏱️ Priority, 🧩 Task: Backup sem configurações + importar (+1 more)
 
-### Community 11 - "testing.T"
-Cohesion: 0.10
-Nodes (59): go_pkg_bufio, net/http.Handler, net/http/httptest.ResponseRecorder, testing.T, incidentsPage, settingsBody, TestNtfyHost(), contains() (+51 more)
+### Community 11 - "newTestServer"
+Cohesion: 0.11
+Nodes (43): go_pkg_bufio, net/http.Handler, net/http/httptest.ResponseRecorder, settingsBody, TestMonitorCertAlertField(), TestMonitorCertAlertValidation(), createHeartbeat(), decode() (+35 more)
 
 ### Community 12 - "What You Must Do When Invoked"
 Cohesion: 0.08
@@ -246,19 +250,19 @@ Nodes (24): For /graphify add and --watch, For /graphify query, For the commit h
 
 ### Community 13 - "SettingsService"
 Cohesion: 0.12
-Nodes (19): updateSettingsRequest, toUpdateSettingsInput(), SendTestEmail(), smtpErrorMessage(), SendTestWebhook(), TestSendTestWebhook(), TestSendTestWebhookHasID(), TestValidNtfyTopic() (+11 more)
+Nodes (18): updateSettingsRequest, toUpdateSettingsInput(), SendTestWebhook(), TestSendTestWebhook(), TestSendTestWebhookHasID(), urlErrorMessage(), webhookTestErrorMessage(), TestValidNtfyTopic() (+10 more)
 
 ### Community 14 - "Pingou Health Checker - Project Vision & Goals"
 Cohesion: 0.05
 Nodes (42): 1. Convention Over Configuration, 1. Simplicity First, 2. Batteries Included, 2. Reliability & Performance, 3. Extensibility by Design, 3. Self-Hosted Independence, 4. Developer Experience, 5. Extensibility (+34 more)
 
-### Community 15 - "time.Duration"
-Cohesion: 0.23
-Nodes (10): time.Duration, rateLimiter, TestRateLimiterWindowResets(), newRateLimiter(), measure(), ms(), printTable(), urlErrorMessage() (+2 more)
+### Community 15 - "Server"
+Cohesion: 0.09
+Nodes (22): go_pkg_embed, go_pkg_io_fs, net/http.ServeMux, net/http.Server, sync.Mutex, time.Duration, rateLimiter, TestRateLimiterWindowResets() (+14 more)
 
 ### Community 16 - "MonitorService"
-Cohesion: 0.11
-Nodes (13): Registry, NewRegistry(), MonitorSummary, MonitorType, CheckRepo, MonitorService, newPingToken(), normalizeReason() (+5 more)
+Cohesion: 0.18
+Nodes (7): MonitorService, newPingToken(), isHTTPS(), validateCertAlert(), CreateMonitorInput, Recorder, Reloader
 
 ### Community 17 - "Plano de Desenvolvimento: {{Titulo}}"
 Cohesion: 0.09
@@ -285,12 +289,12 @@ Cohesion: 0.22
 Nodes (8): graphify reference: extra exports and benchmark, Step 6b - Wiki (only if --wiki flag), Step 7 - Neo4j export (only if --neo4j or --neo4j-push flag), Step 7a - FalkorDB export (only if --falkordb or --falkordb-push flag), Step 7b - SVG export (only if --svg flag), Step 7c - GraphML export (only if --graphml flag), Step 7d - MCP server (only if --mcp flag), Step 8 - Token reduction benchmark (only if total_words > 5000)
 
 ### Community 30 - "NewMaintenanceRepo"
-Cohesion: 0.17
-Nodes (30): count(), fmtT(), noticeBuilder(), pendingFor(), seedGroup(), TestFinalizeGroupBuildErrorRollsBack(), TestFinalizeGroupCancelShortensWindow(), TestFinalizeGroupNeverStartedHasNoNotice() (+22 more)
+Cohesion: 0.22
+Nodes (25): NewDownSnapshot(), count(), fmtT(), noticeBuilder(), pendingFor(), seedGroup(), TestFinalizeGroupBuildErrorRollsBack(), TestFinalizeGroupCancelShortensWindow() (+17 more)
 
-### Community 34 - "NewNtfyNotifier"
-Cohesion: 0.32
-Nodes (12): net/http.Header, TestNtfyNotifierCertExpiring(), TestNtfyMaintenance(), NewNtfyNotifier(), decodedTitle(), newFakeNtfy(), TestNtfyNotifierDown(), TestNtfyNotifierHeartbeatNeverSendsPingToken() (+4 more)
+### Community 34 - "NewIncidentRepo"
+Cohesion: 0.20
+Nodes (15): runAdd(), runRM(), github.com/spf13/cobra.Command, testing.TB, NewCheckRepo(), copyFile(), openBench(), TestResultsSameWithOldIndex() (+7 more)
 
 ### Community 35 - "timezone.js"
 Cohesion: 0.16
@@ -301,36 +305,32 @@ Cohesion: 0.50
 Nodes (4): 8. Notificação via ntfy, Decisões, Descartado, Entregue
 
 ### Community 37 - "Monitor"
-Cohesion: 0.08
-Nodes (26): SnapshotCert, SnapshotIncident, SnapshotMonitor, tcpErrorMessage(), CertAlert, CheckResult, TestMaintenanceSnapshotRoundTrip(), Monitor (+18 more)
+Cohesion: 0.05
+Nodes (33): Registry, SnapshotCert, SnapshotIncident, NewRegistry(), tcpErrorMessage(), CertAlert, Checker, CheckResult (+25 more)
 
-### Community 38 - "newCertServer"
-Cohesion: 0.18
-Nodes (11): HTTPChecker, net/http/httptest.Server, net/http.Response, newCertServer(), TestHTTPCheckerExpiredCertFails(), TestHTTPCheckerNoCertWithoutTLS(), TestHTTPCheckerReadsCertExpiry(), TestHTTPCheckerErrorMessage() (+3 more)
+### Community 38 - ".Check"
+Cohesion: 0.40
+Nodes (4): HTTPChecker, net/http.Response, certNotAfter(), requestErrorMessage()
 
 ### Community 39 - "SMTPConfig"
 Cohesion: 0.17
-Nodes (16): net.Conn, net.Listener, SMTPConfig, LoadSMTP(), TestLoadSMTP(), TestEmailNotifierSendsCertExpiring(), NewEmailNotifier(), sendMail() (+8 more)
+Nodes (17): net.Conn, net.Listener, SMTPConfig, TestEmailNotifierSendsCertExpiring(), NewEmailNotifier(), sendMail(), SendTestEmail(), smtpErrorMessage() (+9 more)
 
 ### Community 40 - "Incident"
 Cohesion: 0.11
 Nodes (16): database/sql.NullInt64, database/sql.NullString, CloseReason, Incident, IncidentFilter, IncidentRepository, IncidentRepo, scanIncident() (+8 more)
 
 ### Community 41 - "newMaintenanceEnv"
-Cohesion: 0.17
-Nodes (28): env, newMaintenanceEnv(), TestMaintenanceAppliedOnStart(), TestMaintenanceBlocksChecksAndClosesIncident(), TestMaintenanceCancel(), TestMaintenanceCancelAtStartSecond(), TestMaintenanceCancelInProgressSendsEndNotice(), TestMaintenanceCancelWithFlagErrorStillCancels() (+20 more)
+Cohesion: 0.19
+Nodes (25): env, newMaintenanceEnv(), TestMaintenanceAppliedOnStart(), TestMaintenanceBlocksChecksAndClosesIncident(), TestMaintenanceCancel(), TestMaintenanceCancelAtStartSecond(), TestMaintenanceCancelInProgressSendsEndNotice(), TestMaintenanceCancelWithFlagErrorStillCancels() (+17 more)
 
 ### Community 42 - "format.js"
-Cohesion: 0.16
-Nodes (26): OpenIncidentCard(), closeLabel, groupByDay(), ResolvedTable(), bucketLabel(), BYTE_UNITS, bytesFormat, checkTime() (+18 more)
+Cohesion: 0.09
+Nodes (45): ref_node_test, OpenIncidentCard(), closeLabel, groupByDay(), ResolvedTable(), ChecksTable(), detailOf(), ConfigCard() (+37 more)
 
 ### Community 43 - "graphify reference: query, path, explain"
 Cohesion: 0.33
 Nodes (5): For /graphify explain, For /graphify path, graphify reference: query, path, explain, Step 0 — Constrained query expansion (REQUIRED before traversal), Step 1 — Traversal
-
-### Community 44 - "RetentionWorker"
-Cohesion: 0.15
-Nodes (6): CheckRepository, SettingsRepo, NewSettingsRepo(), NewRetentionWorker(), OutboxPurger, RetentionWorker
 
 ### Community 45 - "Pingou Health Checker - Project Roadmap"
 Cohesion: 0.33
@@ -357,8 +357,8 @@ Cohesion: 0.28
 Nodes (14): fail(), newCertEnv(), ok(), TestCertAlertDisabledStillStoresDate(), TestCertAlertGuardedByURL(), TestCertAlertLateActivation(), TestCertAlertRenewal(), TestCertAlertRollback() (+6 more)
 
 ### Community 51 - "UnitOfWork"
-Cohesion: 0.07
-Nodes (8): OutboxRepositoryTx, UnitOfWork, erroringOutbox, failingCommit, failingEnqueueUoW, IncidentRepositoryTx, MonitorRepositoryTx, sqliteUnitOfWork
+Cohesion: 0.13
+Nodes (6): OutboxRepositoryTx, UnitOfWork, CheckRepositoryTx, erroringOutbox, failingCommit, failingEnqueueUoW
 
 ### Community 52 - "DESIGN.md — Design system do Pingou"
 Cohesion: 0.14
@@ -376,25 +376,25 @@ Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphif
 Cohesion: 0.40
 Nodes (4): Current Metrics, Metrics & KPIs, Pingou Project State & Memory, Success Metrics
 
-### Community 56 - "10. Pausar monitor fecha o incidente"
-Cohesion: 0.40
-Nodes (5): 10. Pausar monitor fecha o incidente, Decisões, Descartado, Entregue, Limitações conhecidas
+### Community 56 - "Histórico de implementações (planos aplicados)"
+Cohesion: 0.11
+Nodes (18): 10. Pausar monitor fecha o incidente, 19. CI no GitHub Actions (validação), 2. Página de Incidentes, 3. Página de Configurações, Decisões, Decisões, Decisões, Decisões (+10 more)
 
 ### Community 57 - "owEnqueue"
-Cohesion: 0.39
-Nodes (14): owAlways(), owDB(), owEnqueue(), owRows(), owWorker(), TestWorkerBackoffAndExpiryForDown(), TestWorkerCertNoticeLivesFor24Hours(), TestWorkerChannelPanicBecomesRetry() (+6 more)
+Cohesion: 0.43
+Nodes (13): owAlways(), owDB(), owEnqueue(), owRows(), owWorker(), TestWorkerBackoffAndExpiryForDown(), TestWorkerCertNoticeLivesFor24Hours(), TestWorkerChannelPanicBecomesRetry() (+5 more)
 
 ### Community 58 - "NtfyConfig"
-Cohesion: 0.15
-Nodes (13): net/http.Client, NtfyConfig, LoadNtfy(), TestLoadNtfy(), newWebhookTestClient(), newNtfyClient(), ntfyErrorMessage(), publishNtfy() (+5 more)
+Cohesion: 0.18
+Nodes (11): net/http.Client, NtfyConfig, newWebhookTestClient(), newNtfyClient(), ntfyErrorMessage(), publishNtfy(), SendTestNtfy(), TestSendTestNtfyFailures() (+3 more)
 
 ### Community 59 - "Status: **In Progress**"
 Cohesion: 0.40
 Nodes (5): Milestone 1.1: Testing Infrastructure ✅, Milestone 1.2: Code Quality & Documentation ✅, Milestone 1.3: Security & Reliability 🔄, Phase 1: Foundation & Stability (Current - Q1 2024), Status: **In Progress**
 
-### Community 60 - "MaintenanceModal.jsx"
-Cohesion: 0.10
-Nodes (33): RFC-3339, Desvios do plano, Entregue, Task T6: Interruptor e aviso no modal, react-toastify, maintenanceApi, CloseNote(), CancelWindowDialog() (+25 more)
+### Community 60 - "MaintenanceModal"
+Cohesion: 0.17
+Nodes (17): RFC-3339, Desvios do plano, Entregue, Task T6: Interruptor e aviso no modal, CloseNote(), stateBadge, WindowsTable(), MaintenanceModal() (+9 more)
 
 ### Community 61 - "Key Decisions Made"
 Cohesion: 0.50
@@ -437,8 +437,8 @@ Cohesion: 0.50
 Nodes (3): Expanding the ESLint configuration, React Compiler, React + Vite
 
 ### Community 72 - "notifyDown"
-Cohesion: 0.17
-Nodes (21): TestWebhookCertExpiring(), maintenanceEvent(), TestMaintenanceTextCutsLongList(), TestMaintenanceWithoutDataIsError(), TestWebhookMaintenanceEndedNilReasonAndNoPublicURL(), TestWebhookMaintenancePayload(), TestWebhookMonitorDownUnchangedByMaintenance(), webhookBody() (+13 more)
+Cohesion: 0.11
+Nodes (35): net/http.Header, TestNtfyNotifierCertExpiring(), TestWebhookCertExpiring(), maintenanceEvent(), TestMaintenanceTextCutsLongList(), TestMaintenanceWithoutDataIsError(), TestNtfyMaintenance(), TestWebhookMaintenanceEndedNilReasonAndNoPublicURL() (+27 more)
 
 ### Community 73 - "🧩 Task: Status HTTP esperado"
 Cohesion: 0.22
@@ -446,7 +446,7 @@ Nodes (9): 🔍 Context, 🎯 Goal, 💡 Idea, 📦 Initial Scope, ⚠️ Notes,
 
 ### Community 74 - ".Send"
 Cohesion: 0.12
-Nodes (27): time.Location, TestCertMessageText(), bodyFor(), buildEmail(), certBody(), certPhrase(), oneLine(), splitRecipients() (+19 more)
+Nodes (29): SnapshotMonitor, time.Location, SnapshotMaintenance, TestCertMessageText(), bodyFor(), buildEmail(), certBody(), certPhrase() (+21 more)
 
 ### Community 75 - "Project Status"
 Cohesion: 0.67
@@ -460,61 +460,61 @@ Nodes (3): Current Risks, Mitigation Status, Risk Management
 Cohesion: 0.67
 Nodes (3): Current Team, Resource Needs, Team & Resources
 
-### Community 80 - "MonitorDetail.jsx"
-Cohesion: 0.11
-Nodes (25): 4. Detalhe do monitor, Descartado, Desvios na implementação, Entregue, lucide-react, ChecksTable(), detailOf(), ConfigCard() (+17 more)
+### Community 80 - "Scheduler"
+Cohesion: 0.21
+Nodes (4): context.CancelFunc, sync.WaitGroup, Scheduler, job
 
-### Community 82 - "ResponseChart.jsx"
-Cohesion: 0.36
-Nodes (10): axisTicks(), gapBuckets(), isDown(), linePath(), ResponseChart(), summary(), valueOf(), niceScale() (+2 more)
+### Community 82 - "newHeartbeat"
+Cohesion: 0.26
+Nodes (10): env, env, newHeartbeat(), TestHeartbeatDeadlineMissedWhileOffline(), TestHeartbeatEvaluatorRunsOnTicker(), TestHeartbeatLifecycle(), TestHeartbeatNeverPingedGoesDown(), TestHeartbeatPausedAcceptsPingWithoutRecording() (+2 more)
 
 ### Community 84 - "NewMonitorRepo"
-Cohesion: 0.15
-Nodes (33): Open(), NewMonitorRepo(), newMaintenanceService(), TestMaintenanceBatchConflict(), TestMaintenanceValidation(), TestPauseClosesOpenIncidentSilently(), TestPauseIsSilentAndResumeReopensIncident(), TestPauseReasonSavedAndClearedOnResume() (+25 more)
+Cohesion: 0.24
+Nodes (25): Open(), NewMonitorRepo(), TestPauseClosesOpenIncidentSilently(), TestPauseIsSilentAndResumeReopensIncident(), TestPauseReasonSavedAndClearedOnResume(), TestPauseWithoutIncidentAndResumeKeepState(), TestResumeIgnoresFailuresBeforePause(), updateEnabled() (+17 more)
 
 ### Community 85 - "Dependencies & Blockers"
 Cohesion: 0.67
 Nodes (3): Critical Dependencies, Dependencies & Blockers, Potential Blockers
 
-### Community 86 - "react"
-Cohesion: 0.13
-Nodes (25): Entregue, react, settingsApi, BackupCard(), Card(), EmailCard(), resultText(), MaintenanceNoticesCard() (+17 more)
+### Community 86 - "Settings.jsx"
+Cohesion: 0.12
+Nodes (25): Task T3: Interruptor nas settings, settingsApi, BackupCard(), Card(), EmailCard(), resultText(), MaintenanceNoticesCard(), NtfyCard() (+17 more)
 
-### Community 87 - "Scheduler"
-Cohesion: 0.18
-Nodes (8): fmtKeyTime(), MaintenanceGroupKey(), TestMaintenanceGroupKey(), Scheduler, groupWindows(), windowIDs(), NewMaintenanceEvents(), TestNewMaintenanceEvents()
+### Community 87 - "env"
+Cohesion: 0.22
+Nodes (8): sync/atomic.Int64, env, TestDisableAndDeleteStopJob(), TestFailingMonitorDoesNotDeadlockScheduler(), TestMonitorCreatedViaRequestKeepsRunning(), TestStartLoadsEnabledMonitorsFromDB(), Scheduler, fakeChecker
 
 ### Community 89 - "🧩 Task: Páginas públicas de status"
 Cohesion: 0.22
 Nodes (9): 🔍 Context, 🎯 Goal, 💡 Idea, 📦 Initial Scope, ⚠️ Notes, 🚧 Out of Scope, ⏱️ Priority, 🧩 Task: Páginas públicas de status (+1 more)
 
-### Community 90 - "runServe"
-Cohesion: 0.08
-Nodes (48): runAdd(), runMigrateUp(), runRM(), forceExitOnSecondSignal(), releaseLock(), runServe(), github.com/spf13/cobra.Command, sync/atomic.Int64 (+40 more)
+### Community 90 - "database/sql.DB"
+Cohesion: 0.13
+Nodes (28): forceExitOnSecondSignal(), releaseLock(), runServe(), database/sql.DB, ExportHandler, Status(), newTestServerEnv(), CheckRepoTx (+20 more)
 
 ### Community 91 - "🧩 Task: Suporte a inglês (e outros idiomas)"
 Cohesion: 0.22
 Nodes (9): 🔍 Context, 🎯 Goal, 💡 Idea, 📦 Initial Scope, ⚠️ Notes, 🚧 Out of Scope, ⏱️ Priority, 🧩 Task: Suporte a inglês (e outros idiomas) (+1 more)
 
-### Community 92 - "2. Página de Incidentes"
-Cohesion: 0.50
-Nodes (4): 2. Página de Incidentes, Decisões, Descartado, Entregue
+### Community 92 - "incidents_test.go"
+Cohesion: 0.44
+Nodes (9): incidentsPage, Server, ids(), listIncidents(), seedIncidents(), TestClosedManuallyInResolved(), TestCloseReasonAndNoteInResponse(), TestListIncidentsResolvedOrderAndFilters() (+1 more)
 
 ### Community 93 - "WebhookNotifier"
 Cohesion: 0.31
 Nodes (5): toWebhookMonitor(), webhookMaintenancePayload, WebhookNotifier, webhookPayload, webhookPayloadMonitor
 
-### Community 94 - "database/sql.DB"
-Cohesion: 0.13
-Nodes (34): runMigrateDown(), go_pkg_github_com_pressly_goose_v3, database/sql.DB, ExportHandler, Down(), OpenDB(), sqliteDSN(), Status() (+26 more)
+### Community 94 - "migrations_test.go"
+Cohesion: 0.14
+Nodes (26): runMigrateDown(), runMigrateStatus(), runMigrateUp(), go_pkg_github_com_pressly_goose_v3, log/slog.Level, Config, Load(), LoadConfig() (+18 more)
 
 ### Community 95 - "commands/info.go"
-Cohesion: 0.07
-Nodes (26): copyFile(), runExportDB(), getEnvInt(), getEnvList(), getEnvOr(), runConfig(), runVersion(), split() (+18 more)
+Cohesion: 0.06
+Nodes (30): copyFile(), runExportDB(), getEnvInt(), getEnvList(), getEnvOr(), runConfig(), runVersion(), split() (+22 more)
 
 ### Community 96 - "validateMonitor"
-Cohesion: 0.14
-Nodes (14): isHTTPS(), TestValidateMonitorByType(), TestValidateURL(), validateCertAlert(), validateGrace(), validateHeartbeatInterval(), validateHost(), validateInterval() (+6 more)
+Cohesion: 0.17
+Nodes (12): TestValidateMonitorByType(), TestValidateURL(), validateGrace(), validateHeartbeatInterval(), validateHost(), validateInterval(), validateMonitor(), validateName() (+4 more)
 
 ### Community 97 - "🧩 Task: Menos RAM no cenário grande"
 Cohesion: 0.22
@@ -544,13 +544,13 @@ Nodes (9): 🔍 Context, 🎯 Goal, 💡 Idea, 📦 Initial Scope, ⚠️ Notes,
 Cohesion: 0.33
 Nodes (6): 18. Aviso de manutenção começou/terminou, Decisões, Descartado, Entregue, Limitações aceitas, Validação
 
-### Community 105 - "MonitorRepo"
-Cohesion: 0.16
-Nodes (8): MonitorConfig, boolToInt(), encodeConfig(), MonitorRepo, nullableString(), scanMonitor(), scanner, storedConfig
+### Community 105 - "database/sql.Tx"
+Cohesion: 0.19
+Nodes (6): database/sql.Tx, boolToInt(), encodeConfig(), nullableString(), nullableTime(), outboxRepoWithTx
 
-### Community 106 - "newTestRegistry"
-Cohesion: 0.24
-Nodes (11): TCPChecker, net.Dialer, newTestRegistry(), tcpMonitor(), TestRegistryHTTP(), TestRegistryUnknownType(), TestTCPCheckerNoSuchHost(), TestTCPCheckerRefused() (+3 more)
+### Community 106 - "testing.T"
+Cohesion: 0.07
+Nodes (45): TCPChecker, net.Dialer, net/http/httptest.Server, testing.T, newCertServer(), TestHTTPCheckerExpiredCertFails(), TestHTTPCheckerNoCertWithoutTLS(), TestHTTPCheckerReadsCertExpiry() (+37 more)
 
 ### Community 107 - "9. Eixo Y dinâmico + gráfico de pings"
 Cohesion: 0.50
@@ -565,8 +565,8 @@ Cohesion: 0.22
 Nodes (9): 🔍 Context, 🎯 Goal, 💡 Idea, 📦 Initial Scope, ⚠️ Notes, 🚧 Out of Scope, ⏱️ Priority, 🧩 Task: Ver o que aconteceu com os avisos (+1 more)
 
 ### Community 110 - "hotQueries"
-Cohesion: 0.20
-Nodes (14): testing.TB, copyFile(), placeholders(), sqlIncidentsOpenByMonitors(), sqlMaintenanceLiveByMonitors(), sqlSummariesHistory(), sqlSummariesUptime(), BenchDBPath() (+6 more)
+Cohesion: 0.19
+Nodes (15): placeholders(), sqlIncidentsOpenByMonitors(), sqlMaintenanceLiveByMonitors(), sqlSummariesHistory(), sqlSummariesUptime(), dumpRows(), explain(), hotQueries() (+7 more)
 
 ### Community 111 - "🧩 Task: Nome de monitor único"
 Cohesion: 0.22
@@ -600,41 +600,45 @@ Nodes (4): Concluído, Em andamento, Pendente, Status de Execução
 Cohesion: 0.22
 Nodes (9): 🔍 Context, 🎯 Goal, 💡 Idea, 📦 Initial Scope, ⚠️ Notes, 🚧 Out of Scope, ⏱️ Priority, 🧩 Task: Janela de manutenção recorrente (+1 more)
 
-### Community 120 - "3. Página de Configurações"
-Cohesion: 0.50
-Nodes (4): 3. Página de Configurações, Decisões, Descartado, Entregue
+### Community 120 - "seed/main.go"
+Cohesion: 0.49
+Nodes (9): lastStep(), main(), monitorKind(), mustExec(), printSummary(), seedChecks(), seedIncidents(), seedMonitors() (+1 more)
 
 ### Community 121 - "16. Nomes claros nos eventos do webhook"
 Cohesion: 0.50
 Nodes (4): 16. Nomes claros nos eventos do webhook, Entregue, Risco, Validação
 
-### Community 122 - "Server"
-Cohesion: 0.14
-Nodes (15): runMigrateStatus(), go_pkg_embed, go_pkg_io_fs, log/slog.Level, net/http.ServeMux, net/http.Server, Config, Load() (+7 more)
+### Community 122 - "🧩 Task: Filtrar checks por data e período"
+Cohesion: 0.22
+Nodes (9): 🔍 Context, 🎯 Goal, 💡 Idea, 📦 Initial Scope, ⚠️ Notes, 🚧 Out of Scope, ⏱️ Priority, 🧩 Task: Filtrar checks por data e período (+1 more)
 
 ### Community 123 - "14. Manutenção: pausa com motivo e janela agendada"
 Cohesion: 0.40
 Nodes (5): 14. Manutenção: pausa com motivo e janela agendada, Decisões, Descartado, Limitações conhecidas, Validação
 
-### Community 124 - "Histórico de implementações (planos aplicados)"
-Cohesion: 0.22
-Nodes (9): 19. CI no GitHub Actions (validação), 7. Largura no desktop + busca parcial, Decisões, Decisões, Descartado, Entregue, Entregue, Histórico de implementações (planos aplicados) (+1 more)
+### Community 124 - "7. Largura no desktop + busca parcial"
+Cohesion: 0.50
+Nodes (4): 7. Largura no desktop + busca parcial, Decisões, Descartado, Entregue
 
 ### Community 125 - "5. Remodelagem mobile"
 Cohesion: 0.50
 Nodes (4): 5. Remodelagem mobile, Decisões, Descartado, Entregue
 
 ### Community 126 - "OutboxEvent"
-Cohesion: 0.09
-Nodes (10): OutboxStatus, sync.Mutex, OutboxEvent, scanOutbox(), slowChannel, Channel, countingChannel, OutboxStore (+2 more)
+Cohesion: 0.10
+Nodes (7): OutboxStatus, OutboxEvent, scanOutbox(), slowChannel, OutboxStore, OutboxWorker, owChannel
 
 ### Community 128 - "formatDuration"
 Cohesion: 0.50
 Nodes (4): formatDuration(), joinUnits(), shortDuration(), TestFormatDuration()
 
 ### Community 129 - "6. E-mail (SMTP) e envio fora do lock"
-Cohesion: 0.50
-Nodes (4): 6. E-mail (SMTP) e envio fora do lock, Decisões, Descartado, Limitações conhecidas
+Cohesion: 0.40
+Nodes (5): 6. E-mail (SMTP) e envio fora do lock, Decisões, Descartado, Entregue, Limitações conhecidas
+
+### Community 131 - "15. Modo escuro (Claro, Escuro, Sistema)"
+Cohesion: 0.33
+Nodes (6): 15. Modo escuro (Claro, Escuro, Sistema), Decisões, Descartado, Entregue, Limitações conhecidas, Validação
 
 ### Community 237 - "Status: **Planned**"
 Cohesion: 0.40
@@ -644,9 +648,9 @@ Nodes (5): Milestone 3.1: Dashboard Enhancements, Milestone 3.2: Basic Analytics
 Cohesion: 0.12
 Nodes (16): devDependencies, autoprefixer, eslint, eslint-config-prettier, @eslint/js, eslint-plugin-prettier, eslint-plugin-react-hooks, eslint-plugin-react-refresh (+8 more)
 
-### Community 241 - "main.jsx"
+### Community 241 - "Dashboard.jsx"
 Cohesion: 0.07
-Nodes (26): client, incidentsApi, monitorsApi, web_src_assets_brand_pingou_marca_horizontal, web_src_assets_brand_pingou_marca_horizontal_negativa, web_src_assets_brand_pingou_simbolo, web_src_assets_brand_pingou_simbolo_invertido, BottomNav() (+18 more)
+Nodes (46): react, react-router-dom, react-toastify, client, incidentsApi, maintenanceApi, monitorsApi, web_src_assets_brand_pingou_marca_horizontal (+38 more)
 
 ### Community 242 - "Status: **Planned**"
 Cohesion: 0.40
@@ -660,9 +664,9 @@ Nodes (5): Milestone 5.1: Advanced Monitoring, Milestone 5.2: Integration Ecosys
 Cohesion: 0.40
 Nodes (5): Milestone 6.1: Community Building, Milestone 6.2: Developer Experience, Milestone 6.3: Ecosystem Integration, Phase 6: Ecosystem & Community (Ongoing), Status: **Continuous**
 
-### Community 245 - "Dashboard.jsx"
-Cohesion: 0.11
-Nodes (36): react-router-dom, HistoryBar(), MonitorCard(), stateLabel, PingBlock(), MonitorRow(), typeIcon, RowMenu() (+28 more)
+### Community 245 - "MonitorDetail.jsx"
+Cohesion: 0.07
+Nodes (48): 4. Detalhe do monitor, Descartado, Desvios na implementação, Entregue, lucide-react, DetailTopBar(), RangeTabs(), HistoryBar() (+40 more)
 
 ### Community 246 - "1. Tipos de check (HTTP, TCP, Heartbeat) + redesign do painel"
 Cohesion: 0.33
@@ -701,24 +705,24 @@ Cohesion: 0.29
 Nodes (7): 13. Aviso de expiração do certificado SSL, Decisões, Descartado, Desvios do plano, Entregue, Limitações conhecidas, Validação
 
 ## Knowledge Gaps
-- **619 isolated node(s):** `💡 Ideias de evolução`, `💡 Idea`, `🎯 Goal`, `📦 Initial Scope`, `🚧 Out of Scope` (+614 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 734 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **627 isolated node(s):** `💡 Ideias de evolução`, `💡 Idea`, `🎯 Goal`, `📦 Initial Scope`, `🚧 Out of Scope` (+622 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 742 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **25 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ThemedImage()` connect `main.jsx` to `🧩 Task: Páginas públicas de status`, `theme.js`, `Dashboard.jsx`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **Why does `Histórico de implementações (planos aplicados)` connect `Histórico de implementações (planos aplicados)` to `theme.js`, `6. E-mail (SMTP) e envio fora do lock`, `8. Notificação via ntfy`, `11. Fuso horário + desligamento ordenado`, `12. Índices e desempenho do banco`, `18. Aviso de manutenção começou/terminou`, `13. Aviso de expiração do certificado SSL`, `9. Eixo Y dinâmico + gráfico de pings`, `3. Página de Configurações`, `17. Retry de notificações (outbox)`, `Pingou README`, `MonitorDetail.jsx`, `1. Tipos de check (HTTP, TCP, Heartbeat) + redesign do painel`, `10. Pausar monitor fecha o incidente`, `16. Nomes claros nos eventos do webhook`, `14. Manutenção: pausa com motivo e janela agendada`, `2. Página de Incidentes`, `5. Remodelagem mobile`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **Why does `Histórico de implementações (planos aplicados)` connect `Histórico de implementações (planos aplicados)` to `6. E-mail (SMTP) e envio fora do lock`, `15. Modo escuro (Claro, Escuro, Sistema)`, `8. Notificação via ntfy`, `11. Fuso horário + desligamento ordenado`, `12. Índices e desempenho do banco`, `18. Aviso de manutenção começou/terminou`, `13. Aviso de expiração do certificado SSL`, `9. Eixo Y dinâmico + gráfico de pings`, `17. Retry de notificações (outbox)`, `Pingou README`, `MonitorDetail.jsx`, `1. Tipos de check (HTTP, TCP, Heartbeat) + redesign do painel`, `16. Nomes claros nos eventos do webhook`, `14. Manutenção: pausa com motivo e janela agendada`, `7. Largura no desktop + busca parcial`, `5. Remodelagem mobile`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Why does `ThemedImage()` connect `Dashboard.jsx` to `🧩 Task: Páginas públicas de status`, `15. Modo escuro (Claro, Escuro, Sistema)`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Why does `🧩 Task: Páginas públicas de status` connect `🧩 Task: Páginas públicas de status` to `IDEAS.md`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **What connects `💡 Ideias de evolução`, `💡 Idea`, `🎯 Goal` to the rest of the system?**
-  _619 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _627 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `MonitorForm.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08571428571428572 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09269162210338681 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.11904761904761904 - nodes in this community are weakly interconnected._
 - **Should `Plano de Desenvolvimento: Aviso de manutenção começou/terminou` be split into smaller, more focused modules?**
-  _Cohesion score 0.07407407407407407 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._

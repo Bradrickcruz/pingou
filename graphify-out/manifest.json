@@ -1218,9 +1218,9 @@
     "semantic_hash": ""
   },
   "IDEAS.md": {
-    "mtime": 1795279172.998635,
-    "seen": 1795280207.9558794,
-    "ast_hash": "30cc3a595441e1d38dbb20a4d64ec096",
+    "mtime": 1796828402.2136676,
+    "seen": 1796828404.3366013,
+    "ast_hash": "847762938035fd9c6eaeaeb303f7c54f",
     "semantic_hash": ""
   },
   "internal/service/ntfy_notifier.go": {
