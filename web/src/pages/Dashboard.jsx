@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Plus, RefreshCw, Search, Wrench } from "lucide-react";
+import { Plus, RefreshCw, Search, Wrench, X } from "lucide-react";
 import { toast } from "react-toastify";
 import { useMonitors } from "../hooks/useMonitors";
 import { useNow } from "../hooks/useNow";
@@ -296,8 +296,18 @@ export function Dashboard() {
                 placeholder="Buscar por nome ou endereço"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 rounded-pg-control text-pg-ui text-pg-texto bg-pg-superficie border border-pg-linha placeholder:text-pg-texto-2"
+                className="w-full pl-9 pr-9 py-2.5 rounded-pg-control text-pg-ui text-pg-texto bg-pg-superficie border border-pg-linha placeholder:text-pg-texto-2 [&::-webkit-search-cancel-button]:appearance-none"
               />
+              {query && (
+                <button
+                  type="button"
+                  aria-label="Limpar busca"
+                  onClick={() => setQuery("")}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full text-pg-texto-2 hover:text-pg-texto hover:bg-pg-hover focus-visible:outline-2 focus-visible:outline focus-visible:outline-pg-ciano"
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
 
